@@ -1,0 +1,39 @@
+/* =========================================================
+   MÓDULO DE MOVIMIENTO Y CINEMÁTICA DEL MOTOR 3D
+   ========================================================= */
+
+:root {
+    --shaft-speed: 0.45s;
+    --vib-amplitude: 1.5px;
+    --vib-speed: 0.14s;
+}
+
+/* Rotación continua del eje rotor */
+.rotor-shaft {
+    animation: spin-shaft var(--shaft-speed) linear infinite;
+}
+
+@keyframes spin-shaft {
+    0%   { transform: rotateX(0deg); }
+    100% { transform: rotateX(360deg); }
+}
+
+/* Vibración mecánica dinámica de la carcasa */
+.motor-body, .terminal-box {
+    animation: mechanical-vibration var(--vib-speed) ease-in-out infinite alternate;
+}
+
+@keyframes mechanical-vibration {
+    0% {
+        margin-top: 0px;
+        margin-left: 0px;
+    }
+    50% {
+        margin-top: var(--vib-amplitude);
+        margin-left: calc(var(--vib-amplitude) * -0.5);
+    }
+    100% {
+        margin-top: calc(var(--vib-amplitude) * -0.5);
+        margin-left: var(--vib-amplitude);
+    }
+}

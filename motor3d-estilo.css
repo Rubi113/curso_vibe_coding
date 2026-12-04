@@ -1,0 +1,401 @@
+/* =========================================================
+   MÓDULO DE ESTILO VISUAL 3D Y PANEL LATERAL
+   ========================================================= */
+
+.sim-layout {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 1.5rem;
+    align-items: stretch;
+}
+
+.viewport-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.viewport-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.cam-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.toolbar-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-right: 0.4rem;
+}
+
+.cam-btn {
+    padding: 0.35rem 0.85rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-subtle);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.cam-btn:hover {
+    border-color: #94a3b8;
+    color: var(--text-primary);
+}
+
+.cam-btn.active {
+    background-color: var(--text-primary);
+    color: #ffffff;
+    border-color: var(--text-primary);
+}
+
+.rpm-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #0369a1;
+    background-color: #e0f2fe;
+    padding: 0.35rem 0.85rem;
+    border-radius: 99px;
+}
+
+/* Escenario 3D */
+.scene-3d {
+    height: 390px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1100px;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #ffffff 0%, #f1f5f9 100%);
+    border-radius: 12px;
+    margin: 1.25rem 0;
+    border: 1px solid var(--border-color);
+    cursor: grab;
+}
+
+.scene-3d:active {
+    cursor: grabbing;
+}
+
+.motor-assembly {
+    position: relative;
+    width: 240px;
+    height: 150px;
+    transform-style: preserve-3d;
+    transform: rotateX(-22deg) rotateY(-36deg);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.floor-shadow {
+    position: absolute;
+    width: 270px;
+    height: 170px;
+    background: radial-gradient(rgba(15, 23, 42, 0.22), transparent 70%);
+    transform: rotateX(90deg) translateZ(-98px) translateX(-15px);
+}
+
+/* Carcasa principal del motor */
+.motor-body {
+    position: absolute;
+    width: 210px;
+    height: 130px;
+    transform-style: preserve-3d;
+}
+
+.face {
+    position: absolute;
+    border: 1px solid #94a3b8;
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.body-front  { width: 210px; height: 130px; background: linear-gradient(135deg, #e2e8f0, #cbd5e1); transform: translateZ(65px); }
+.body-back   { width: 210px; height: 130px; background: #cbd5e1; transform: rotateY(180deg) translateZ(65px); }
+.body-right  { width: 130px; height: 130px; background: #94a3b8; transform: rotateY(90deg) translateZ(145px); border-radius: 12px; }
+.body-left   { width: 130px; height: 130px; background: #64748b; transform: rotateY(-90deg) translateZ(65px); }
+.body-top    { width: 210px; height: 130px; background: #f8fafc; transform: rotateX(90deg) translateZ(65px); display: flex; align-items: center; justify-content: center; }
+.body-bottom { width: 210px; height: 130px; background: #475569; transform: rotateX(-90deg) translateZ(65px); }
+
+/* Alerta térmica visual en la carcasa si supera 85 °C */
+.motor-body.overheat .body-front {
+    background: linear-gradient(135deg, #fecdd3, #fda4af);
+    border-color: #f43f5e;
+}
+
+/* Aletas de enfriamiento */
+.cooling-fins {
+    width: 85%;
+    height: 80%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.cooling-fins span {
+    height: 6px;
+    background-color: #cbd5e1;
+    border-radius: 3px;
+}
+
+/* Base del motor */
+.motor-base {
+    position: absolute;
+    width: 220px;
+    height: 22px;
+    top: 124px;
+    left: -5px;
+    transform-style: preserve-3d;
+}
+
+.base-front { width: 220px; height: 22px; background: #475569; transform: translateZ(75px); }
+.base-back  { width: 220px; height: 22px; background: #334155; transform: rotateY(180deg) translateZ(75px); }
+.base-right { width: 150px; height: 22px; background: #334155; transform: rotateY(90deg) translateZ(145px); }
+.base-left  { width: 150px; height: 22px; background: #1e293b; transform: rotateY(-90deg) translateZ(75px); }
+.base-top   { width: 220px; height: 150px; background: #64748b; transform: rotateX(90deg) translateZ(75px); }
+
+/* Caja de bornes superior */
+.terminal-box {
+    position: absolute;
+    width: 64px;
+    height: 36px;
+    left: 65px;
+    top: -36px;
+    transform-style: preserve-3d;
+}
+
+.box-front { width: 64px; height: 36px; background: #3b82f6; transform: translateZ(32px); }
+.box-back  { width: 64px; height: 36px; background: #2563eb; transform: rotateY(180deg) translateZ(32px); }
+.box-right { width: 64px; height: 36px; background: #1d4ed8; transform: rotateY(90deg) translateZ(32px); }
+.box-left  { width: 64px; height: 36px; background: #1e40af; transform: rotateY(-90deg) translateZ(32px); }
+.box-top   { width: 64px; height: 64px; background: #60a5fa; transform: rotateX(90deg) translateZ(32px); display: flex; align-items: center; justify-content: center; font-family: monospace; font-size: 0.7rem; font-weight: 800; color: #ffffff; }
+
+/* Eje Rotor */
+.rotor-shaft {
+    position: absolute;
+    width: 75px;
+    height: 24px;
+    left: 210px;
+    top: 53px;
+    transform-style: preserve-3d;
+}
+
+.shaft-face {
+    position: absolute;
+    width: 75px;
+    height: 24px;
+    background: linear-gradient(90deg, #94a3b8, #f8fafc, #64748b);
+    border: 1px solid #475569;
+}
+
+.shaft-front  { transform: translateZ(12px); }
+.shaft-back   { transform: rotateY(180deg) translateZ(12px); }
+.shaft-top    { transform: rotateX(90deg) translateZ(12px); background: #cbd5e1; }
+.shaft-bottom { transform: rotateX(-90deg) translateZ(12px); background: #475569; }
+
+/* Puntos flotantes de sensores en el modelo 3D */
+.sensor-node {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    transform-style: preserve-3d;
+}
+
+.node-tag {
+    position: absolute;
+    top: -26px;
+    left: -18px;
+    background-color: var(--text-primary);
+    color: #ffffff;
+    font-family: monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.15rem 0.45rem;
+    border-radius: 5px;
+    white-space: nowrap;
+}
+
+.node-temp { background-color: var(--accent-temp); transform: translate3d(95px, 45px, 68px); }
+.node-vib  { background-color: var(--accent-vib);  transform: translate3d(185px, 58px, 68px); }
+.node-hum  { background-color: var(--accent-hum);  transform: translate3d(90px, -42px, 35px); }
+
+/* Leyenda inferior 3D */
+.legend-3d {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding-top: 0.5rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.l-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.l-dot.temp { background-color: var(--accent-temp); }
+.l-dot.vib  { background-color: var(--accent-vib); }
+.l-dot.hum  { background-color: var(--accent-hum); }
+
+/* =========================================================
+   PANEL LATERAL DE CONTROLES (COSTADO DERECHO)
+   ========================================================= */
+.sim-controls-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.15rem;
+}
+
+.control-group {
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 0.95rem 1rem;
+}
+
+.control-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.6rem;
+}
+
+.control-label-row label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.control-val {
+    font-family: monospace;
+    font-size: 0.85rem;
+    font-weight: 800;
+    padding: 0.15rem 0.55rem;
+    border-radius: 6px;
+}
+
+.control-val.temp { background-color: #ffe4e6; color: #be123c; }
+.control-val.vib  { background-color: #fef3c7; color: #b45309; }
+.control-val.hum  { background-color: #e0f2fe; color: #0369a1; }
+
+.slider {
+    width: 100%;
+    height: 6px;
+    border-radius: 4px;
+    background: #cbd5e1;
+    outline: none;
+    cursor: pointer;
+    accent-color: var(--text-primary);
+}
+
+.slider-temp { accent-color: var(--accent-temp); }
+.slider-vib  { accent-color: var(--accent-vib); }
+.slider-hum  { accent-color: var(--accent-hum); }
+
+.range-limits {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.68rem;
+    color: var(--text-secondary);
+    margin-top: 0.4rem;
+    font-family: monospace;
+}
+
+/* Caja de diagnóstico */
+.sim-status-box {
+    padding: 0.9rem 1rem;
+    border-radius: 12px;
+    border: 1px solid;
+    transition: all 0.25s ease;
+}
+
+.sim-status-box.normal {
+    background-color: #ecfdf5;
+    border-color: #a7f3d0;
+    color: #065f46;
+}
+
+.sim-status-box.warning {
+    background-color: #fffbeb;
+    border-color: #fde68a;
+    color: #92400e;
+}
+
+.sim-status-box.danger {
+    background-color: #fff1f2;
+    border-color: #fecdd3;
+    color: #9f1239;
+}
+
+.status-title {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 800;
+    margin-bottom: 0.25rem;
+}
+
+.status-desc {
+    font-size: 0.78rem;
+    line-height: 1.35;
+}
+
+.btn-reset {
+    width: 100%;
+    padding: 0.65rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background-color: #ffffff;
+    color: var(--text-primary);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-reset:hover {
+    background-color: #f1f5f9;
+}
+
+@media (max-width: 900px) {
+    .sim-layout {
+        grid-template-columns: 1fr;
+    }
+}
