@@ -18,10 +18,17 @@
             </div>
             
             <div class="header-right">
+                <!-- Enlace al módulo 3D -->
+                <a href="motor3d.html" class="btn-3d-link">
+                    <span class="cube-icon"></span>
+                    Vista Motor 3D
+                </a>
+
                 <div class="datetime">
                     <span class="date">04 DIC 2026</span>
-                    <span class="time">11:59 AM</span>
+                    <span class="time">12:12 PM</span>
                 </div>
+
                 <div class="status-badge">
                     <span class="pulse-ring"></span>
                     <span class="dot"></span>
@@ -33,7 +40,7 @@
         <!-- Contenedor principal -->
         <div class="main-content">
             
-            <!-- Columna Izquierda: Tabla de historial + Visualizador de pulso -->
+            <!-- Columna Izquierda: Tabla de historial -->
             <section class="history-panel">
                 <div class="panel-header">
                     <div>
@@ -58,42 +65,42 @@
                         </thead>
                         <tbody>
                             <tr class="row-current">
-                                <td class="mono"><span class="live-indicator"></span>11:59:00</td>
+                                <td class="mono"><span class="live-indicator"></span>12:12:00</td>
                                 <td><span class="val-pill temp">68.4 °C</span></td>
                                 <td><span class="val-pill vib">2.35 mm/s</span></td>
                                 <td><span class="val-pill hum">44.0 %</span></td>
                                 <td><span class="tag ok">Óptimo</span></td>
                             </tr>
                             <tr>
-                                <td class="mono">11:58:30</td>
+                                <td class="mono">12:11:30</td>
                                 <td>68.1 °C</td>
                                 <td>2.30 mm/s</td>
                                 <td>44.2 %</td>
                                 <td><span class="tag ok">Óptimo</span></td>
                             </tr>
                             <tr>
-                                <td class="mono">11:58:00</td>
+                                <td class="mono">12:11:00</td>
                                 <td>67.9 °C</td>
                                 <td>2.42 mm/s</td>
                                 <td>44.5 %</td>
                                 <td><span class="tag ok">Óptimo</span></td>
                             </tr>
                             <tr>
-                                <td class="mono">11:57:30</td>
+                                <td class="mono">12:10:30</td>
                                 <td>67.5 °C</td>
                                 <td>2.28 mm/s</td>
                                 <td>44.8 %</td>
                                 <td><span class="tag ok">Óptimo</span></td>
                             </tr>
                             <tr>
-                                <td class="mono">11:57:00</td>
+                                <td class="mono">12:10:00</td>
                                 <td>67.2 °C</td>
                                 <td>2.19 mm/s</td>
                                 <td>45.0 %</td>
                                 <td><span class="tag ok">Óptimo</span></td>
                             </tr>
                             <tr>
-                                <td class="mono">11:56:30</td>
+                                <td class="mono">12:09:30</td>
                                 <td>66.8 °C</td>
                                 <td>2.15 mm/s</td>
                                 <td>45.1 %</td>
@@ -103,7 +110,7 @@
                     </table>
                 </div>
 
-                <!-- Mini barra de resumen inferior dentro del panel -->
+                <!-- Mini barra de resumen inferior -->
                 <div class="summary-strip">
                     <div class="summary-item">
                         <span class="sum-label">Promedio Térmico</span>
@@ -122,7 +129,7 @@
                 </div>
             </section>
 
-            <!-- Columna Derecha: Tarjetas verticales con medidores circulares CSS -->
+            <!-- Columna Derecha: Tarjetas verticales -->
             <aside class="cards-column">
                 
                 <!-- Tarjeta de Temperatura -->
@@ -137,7 +144,6 @@
                         </div>
                         <p class="sensor-state">Rango seguro (Límite 85 °C)</p>
                     </div>
-                    <!-- Medidor Circular CSS puro -->
                     <div class="gauge" style="--percent: 68; --gauge-color: var(--accent-temp);">
                         <div class="gauge-inner">
                             <span>68%</span>
@@ -157,7 +163,6 @@
                         </div>
                         <p class="sensor-state">Eje balanceado sin resonancia</p>
                     </div>
-                    <!-- Medidor Circular CSS puro -->
                     <div class="gauge" style="--percent: 47; --gauge-color: var(--accent-vib);">
                         <div class="gauge-inner">
                             <span>47%</span>
@@ -177,7 +182,6 @@
                         </div>
                         <p class="sensor-state">Sin riesgo de condensación</p>
                     </div>
-                    <!-- Medidor Circular CSS puro -->
                     <div class="gauge" style="--percent: 44; --gauge-color: var(--accent-hum);">
                         <div class="gauge-inner">
                             <span>44%</span>

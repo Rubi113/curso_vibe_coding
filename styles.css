@@ -22,7 +22,6 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
-/* Fondo técnico con patrón de puntos minimalista */
 body {
     background-color: var(--bg-main);
     background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
@@ -89,7 +88,50 @@ body {
 .header-right {
     display: flex;
     align-items: center;
-    gap: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+}
+
+/* Botón enlace hacia el módulo 3D */
+.btn-3d-link, .btn-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+}
+
+.btn-3d-link {
+    background-color: var(--text-primary);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+}
+
+.btn-3d-link:hover {
+    background-color: #0284c7;
+    transform: translateY(-2px);
+}
+
+.btn-back-link {
+    background-color: var(--bg-subtle);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.btn-back-link:hover {
+    background-color: #e2e8f0;
+}
+
+.cube-icon {
+    width: 11px;
+    height: 11px;
+    border: 2px solid #38bdf8;
+    transform: rotate(45deg);
+    display: inline-block;
 }
 
 .datetime {
@@ -113,7 +155,6 @@ body {
     color: var(--text-primary);
 }
 
-/* Insignia con animación de pulso */
 .status-badge {
     position: relative;
     display: flex;
@@ -150,7 +191,7 @@ body {
     100% { transform: scale(2.8); opacity: 0; }
 }
 
-/* Grid Principal */
+/* Grid Principal de index.html */
 .main-content {
     display: grid;
     grid-template-columns: 1.45fr 1fr;
@@ -158,7 +199,6 @@ body {
     align-items: stretch;
 }
 
-/* Panel Izquierdo (Tabla) */
 .history-panel {
     background: var(--bg-card);
     backdrop-filter: blur(8px);
@@ -189,7 +229,6 @@ body {
     margin-top: 0.15rem;
 }
 
-/* Barras de actividad animadas estilo ecualizador */
 .live-wave {
     display: flex;
     align-items: flex-end;
@@ -242,10 +281,6 @@ body {
     border-bottom: 1px solid var(--border-color);
 }
 
-.data-table tbody tr {
-    transition: background-color 0.15s ease;
-}
-
 .data-table tbody tr:hover {
     background-color: #f1f5f9;
 }
@@ -270,7 +305,6 @@ body {
     box-shadow: 0 0 6px #0ea5e9;
 }
 
-/* Píldoras de color en la fila activa */
 .val-pill {
     font-weight: 700;
     padding: 0.2rem 0.5rem;
@@ -292,7 +326,6 @@ body {
     color: #15803d;
 }
 
-/* Tira de métricas resumen */
 .summary-strip {
     display: flex;
     justify-content: space-around;
@@ -331,7 +364,7 @@ body {
     background-color: var(--border-color);
 }
 
-/* Columna Derecha: Tarjetas verticales con Gauge Circular */
+/* Columna Derecha: Tarjetas */
 .cards-column {
     display: flex;
     flex-direction: column;
@@ -413,7 +446,6 @@ body {
     color: var(--text-secondary);
 }
 
-/* Medidor circular (Gauge) con conic-gradient puro */
 .gauge {
     width: 74px;
     height: 74px;
@@ -443,6 +475,276 @@ body {
     box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06);
 }
 
+/* =========================================================
+   ESTILOS DEL MÓDULO 3D (motor3d.html)
+   ========================================================= */
+.viewport-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-soft);
+}
+
+.cam-radio {
+    display: none;
+}
+
+.viewport-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.cam-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.toolbar-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-right: 0.4rem;
+}
+
+.cam-btn {
+    padding: 0.35rem 0.85rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-subtle);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#cam-iso:checked ~ .viewport-toolbar label[for="cam-iso"],
+#cam-top:checked ~ .viewport-toolbar label[for="cam-top"],
+#cam-side:checked ~ .viewport-toolbar label[for="cam-side"] {
+    background-color: var(--text-primary);
+    color: #ffffff;
+    border-color: var(--text-primary);
+}
+
+.rpm-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #0369a1;
+    background-color: #e0f2fe;
+    padding: 0.35rem 0.85rem;
+    border-radius: 99px;
+}
+
+/* Escenario 3D */
+.scene-3d {
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1100px;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #ffffff 0%, #f1f5f9 100%);
+    border-radius: 12px;
+    margin: 1.25rem 0;
+    border: 1px solid var(--border-color);
+}
+
+.motor-assembly {
+    position: relative;
+    width: 240px;
+    height: 150px;
+    transform-style: preserve-3d;
+    transform: rotateX(-22deg) rotateY(-36deg);
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: micro-vibrate 0.14s infinite alternate;
+}
+
+/* Cambios de cámara CSS puro */
+#cam-top:checked ~ .scene-3d .motor-assembly {
+    transform: rotateX(-68deg) rotateY(-15deg);
+}
+
+#cam-side:checked ~ .scene-3d .motor-assembly {
+    transform: rotateX(-8deg) rotateY(-82deg);
+}
+
+@keyframes micro-vibrate {
+    0% { margin-top: 0px; }
+    100% { margin-top: 1.5px; }
+}
+
+.floor-shadow {
+    position: absolute;
+    width: 270px;
+    height: 170px;
+    background: radial-gradient(rgba(15, 23, 42, 0.22), transparent 70%);
+    transform: rotateX(90deg) translateZ(-98px) translateX(-15px);
+}
+
+/* Carcasa principal del motor */
+.motor-body {
+    position: absolute;
+    width: 210px;
+    height: 130px;
+    transform-style: preserve-3d;
+}
+
+.face {
+    position: absolute;
+    border: 1px solid #94a3b8;
+}
+
+.body-front  { width: 210px; height: 130px; background: linear-gradient(135deg, #e2e8f0, #cbd5e1); transform: translateZ(65px); }
+.body-back   { width: 210px; height: 130px; background: #cbd5e1; transform: rotateY(180deg) translateZ(65px); }
+.body-right  { width: 130px; height: 130px; background: #94a3b8; transform: rotateY(90deg) translateZ(145px); border-radius: 12px; }
+.body-left   { width: 130px; height: 130px; background: #64748b; transform: rotateY(-90deg) translateZ(65px); }
+.body-top    { width: 210px; height: 130px; background: #f8fafc; transform: rotateX(90deg) translateZ(65px); display: flex; align-items: center; justify-content: center; }
+.body-bottom { width: 210px; height: 130px; background: #475569; transform: rotateX(-90deg) translateZ(65px); }
+
+/* Aletas de enfriamiento */
+.cooling-fins {
+    width: 85%;
+    height: 80%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.cooling-fins span {
+    height: 6px;
+    background-color: #cbd5e1;
+    border-radius: 3px;
+}
+
+/* Base del motor */
+.motor-base {
+    position: absolute;
+    width: 220px;
+    height: 22px;
+    top: 124px;
+    left: -5px;
+    transform-style: preserve-3d;
+}
+
+.base-front { width: 220px; height: 22px; background: #475569; transform: translateZ(75px); }
+.base-back  { width: 220px; height: 22px; background: #334155; transform: rotateY(180deg) translateZ(75px); }
+.base-right { width: 150px; height: 22px; background: #334155; transform: rotateY(90deg) translateZ(145px); }
+.base-left  { width: 150px; height: 22px; background: #1e293b; transform: rotateY(-90deg) translateZ(75px); }
+.base-top   { width: 220px; height: 150px; background: #64748b; transform: rotateX(90deg) translateZ(75px); }
+
+/* Caja de bornes superior */
+.terminal-box {
+    position: absolute;
+    width: 64px;
+    height: 36px;
+    left: 65px;
+    top: -36px;
+    transform-style: preserve-3d;
+}
+
+.box-front { width: 64px; height: 36px; background: #3b82f6; transform: translateZ(32px); }
+.box-back  { width: 64px; height: 36px; background: #2563eb; transform: rotateY(180deg) translateZ(32px); }
+.box-right { width: 64px; height: 36px; background: #1d4ed8; transform: rotateY(90deg) translateZ(32px); }
+.box-left  { width: 64px; height: 36px; background: #1e40af; transform: rotateY(-90deg) translateZ(32px); }
+.box-top   { width: 64px; height: 64px; background: #60a5fa; transform: rotateX(90deg) translateZ(32px); display: flex; align-items: center; justify-content: center; font-family: monospace; font-size: 0.7rem; font-weight: 800; color: #ffffff; }
+
+/* Eje Rotor Giratorio */
+.rotor-shaft {
+    position: absolute;
+    width: 75px;
+    height: 24px;
+    left: 210px;
+    top: 53px;
+    transform-style: preserve-3d;
+    animation: spin-shaft 0.45s linear infinite;
+}
+
+.shaft-face {
+    position: absolute;
+    width: 75px;
+    height: 24px;
+    background: linear-gradient(90deg, #94a3b8, #f8fafc, #64748b);
+    border: 1px solid #475569;
+}
+
+.shaft-front  { transform: translateZ(12px); }
+.shaft-back   { transform: rotateY(180deg) translateZ(12px); }
+.shaft-top    { transform: rotateX(90deg) translateZ(12px); background: #cbd5e1; }
+.shaft-bottom { transform: rotateX(-90deg) translateZ(12px); background: #475569; }
+
+@keyframes spin-shaft {
+    0%   { transform: rotateX(0deg); }
+    100% { transform: rotateX(360deg); }
+}
+
+/* Puntos flotantes de sensores en el modelo 3D */
+.sensor-node {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    transform-style: preserve-3d;
+}
+
+.node-tag {
+    position: absolute;
+    top: -26px;
+    left: -18px;
+    background-color: var(--text-primary);
+    color: #ffffff;
+    font-family: monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.15rem 0.45rem;
+    border-radius: 5px;
+    white-space: nowrap;
+}
+
+.node-temp { background-color: var(--accent-temp); transform: translate3d(95px, 45px, 68px); }
+.node-vib  { background-color: var(--accent-vib);  transform: translate3d(185px, 58px, 68px); }
+.node-hum  { background-color: var(--accent-hum);  transform: translate3d(90px, -42px, 35px); }
+
+/* Leyenda inferior 3D */
+.legend-3d {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding-top: 0.5rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.l-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.l-dot.temp { background-color: var(--accent-temp); }
+.l-dot.vib  { background-color: var(--accent-vib); }
+.l-dot.hum  { background-color: var(--accent-hum); }
+
 /* Pie de página */
 .footer {
     display: flex;
@@ -454,7 +756,6 @@ body {
     color: var(--text-secondary);
 }
 
-/* Responsivo */
 @media (max-width: 860px) {
     .main-content {
         grid-template-columns: 1fr;

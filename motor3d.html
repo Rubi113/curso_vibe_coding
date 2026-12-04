@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulación 3D - Motor Trifásico ESP32</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <main class="dashboard">
+        <!-- Encabezado del módulo 3D -->
+        <header class="header">
+            <div class="title-group">
+                <div class="chip-tag">GEMELO DIGITAL 3D // CSS ENGINE</div>
+                <h1>Motor Eléctrico <span class="slash">/</span> Vista Estructural</h1>
+                <p class="subtitle">Modelo tridimensional de carcasa, rotor activo y puntos de instrumentación</p>
+            </div>
+            
+            <div class="header-right">
+                <a href="index.html" class="btn-back-link">
+                    ← Volver al Monitor
+                </a>
+            </div>
+        </header>
+
+        <!-- Controles de cámara sin JavaScript (usando radio buttons ocultos) -->
+        <section class="viewport-card">
+            <input type="radio" name="camera" id="cam-iso" class="cam-radio" checked>
+            <input type="radio" name="camera" id="cam-top" class="cam-radio">
+            <input type="radio" name="camera" id="cam-side" class="cam-radio">
+
+            <div class="viewport-toolbar">
+                <div class="cam-controls">
+                    <span class="toolbar-label">Ángulo de Cámara:</span>
+                    <label for="cam-iso" class="cam-btn">Isométrica</label>
+                    <label for="cam-top" class="cam-btn">Superior</label>
+                    <label for="cam-side" class="cam-btn">Lateral</label>
+                </div>
+                <div class="rpm-badge">
+                    <span class="dot"></span> 1,750 RPM (Simulado)
+                </div>
+            </div>
+
+            <!-- Escenario 3D -->
+            <div class="scene-3d">
+                <div class="motor-assembly">
+                    <!-- Sombra proyectada en el piso -->
+                    <div class="floor-shadow"></div>
+
+                    <!-- Base / Patas de anclaje -->
+                    <div class="motor-base">
+                        <div class="face base-top"></div>
+                        <div class="face base-front"></div>
+                        <div class="face base-back"></div>
+                        <div class="face base-left"></div>
+                        <div class="face base-right"></div>
+                    </div>
+
+                    <!-- Cuerpo principal (Estator con aletas térmicas) -->
+                    <div class="motor-body">
+                        <div class="face body-top">
+                            <div class="cooling-fins">
+                                <span></span><span></span><span></span><span></span><span></span><span></span>
+                            </div>
+                        </div>
+                        <div class="face body-bottom"></div>
+                        <div class="face body-front"></div>
+                        <div class="face body-back"></div>
+                        <div class="face body-left"></div>
+                        <div class="face body-right"></div>
+
+                        <!-- Caja de bornes superior -->
+                        <div class="terminal-box">
+                            <div class="face box-top">ESP32</div>
+                            <div class="face box-front"></div>
+                            <div class="face box-back"></div>
+                            <div class="face box-left"></div>
+                            <div class="face box-right"></div>
+                        </div>
+
+                        <!-- Puntos de sensores montados en el motor -->
+                        <div class="sensor-node node-temp" title="Sensor Temperatura: 68.4 °C">
+                            <span class="node-tag">68.4°C</span>
+                        </div>
+                        <div class="sensor-node node-vib" title="Sensor Vibración MPU6050: 2.35 mm/s">
+                            <span class="node-tag">2.35 mm/s</span>
+                        </div>
+                        <div class="sensor-node node-hum" title="Sensor Humedad DHT22: 44.0%">
+                            <span class="node-tag">44.0%</span>
+                        </div>
+                    </div>
+
+                    <!-- Eje Rotor giratorio animado -->
+                    <div class="rotor-shaft">
+                        <div class="shaft-face shaft-top"></div>
+                        <div class="shaft-face shaft-front"></div>
+                        <div class="shaft-face shaft-bottom"></div>
+                        <div class="shaft-face shaft-back"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leyenda inferior del modelo 3D -->
+            <div class="legend-3d">
+                <div class="legend-item"><span class="l-dot temp"></span> Termistor NTC (Carcasa Estator)</div>
+                <div class="legend-item"><span class="l-dot vib"></span> Acelerómetro MPU6050 (Rodamiento Frontal)</div>
+                <div class="legend-item"><span class="l-dot hum"></span> Sensor DHT22 (Caja de Bornes)</div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <span>MÓDULO DE VISUALIZACIÓN 3D // SIN DEPENDENCIAS EXTERNAS</span>
+            <span>NODO: ESP32-MTR-01</span>
+        </footer>
+    </main>
+
+</body>
+</html>
