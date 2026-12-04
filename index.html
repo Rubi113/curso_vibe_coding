@@ -3,72 +3,195 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Monitor ESP32 - Estado del Motor</title>
+    <title>Monitor ESP32 - Telemetría Industrial</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
     <main class="dashboard">
+        <!-- Encabezado -->
         <header class="header">
             <div class="title-group">
-                <h1>ESP32-S3 // Monitor de Motor</h1>
-                <p class="subtitle">Telemetría de sensores industriales</p>
+                <div class="chip-tag">TELEMETRÍA EN TIEMPO REAL // NODO 01</div>
+                <h1>ESP32-S3 <span class="slash">/</span> Monitor de Motor</h1>
+                <p class="subtitle">Diagnóstico térmico, dinámico y ambiental de unidad motriz</p>
             </div>
-            <div class="status-badge">
-                <span class="dot"></span> En línea
+            
+            <div class="header-right">
+                <div class="datetime">
+                    <span class="date">04 DIC 2026</span>
+                    <span class="time">11:59 AM</span>
+                </div>
+                <div class="status-badge">
+                    <span class="pulse-ring"></span>
+                    <span class="dot"></span>
+                    Sistema Activo
+                </div>
             </div>
         </header>
 
-        <section class="cards-grid">
-            <!-- Tarjeta de Temperatura -->
-            <article class="card">
-                <div class="card-header">
-                    <span class="sensor-label">Temperatura</span>
-                    <span class="sensor-pin">GPIO 34</span>
+        <!-- Contenedor principal -->
+        <div class="main-content">
+            
+            <!-- Columna Izquierda: Tabla de historial + Visualizador de pulso -->
+            <section class="history-panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>Registro de Telemetría Simulada</h2>
+                        <p class="panel-desc">Muestreo continuo cada 30 segundos</p>
+                    </div>
+                    <div class="live-wave" title="Actividad de bus I2C/ADC">
+                        <span></span><span></span><span></span><span></span><span></span>
+                    </div>
                 </div>
-                <div class="sensor-value">
-                    68.4 <span class="unit">°C</span>
+                
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Marca de Tiempo</th>
+                                <th>Temperatura</th>
+                                <th>Vibraciones</th>
+                                <th>Humedad</th>
+                                <th>Diagnóstico</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="row-current">
+                                <td class="mono"><span class="live-indicator"></span>11:59:00</td>
+                                <td><span class="val-pill temp">68.4 °C</span></td>
+                                <td><span class="val-pill vib">2.35 mm/s</span></td>
+                                <td><span class="val-pill hum">44.0 %</span></td>
+                                <td><span class="tag ok">Óptimo</span></td>
+                            </tr>
+                            <tr>
+                                <td class="mono">11:58:30</td>
+                                <td>68.1 °C</td>
+                                <td>2.30 mm/s</td>
+                                <td>44.2 %</td>
+                                <td><span class="tag ok">Óptimo</span></td>
+                            </tr>
+                            <tr>
+                                <td class="mono">11:58:00</td>
+                                <td>67.9 °C</td>
+                                <td>2.42 mm/s</td>
+                                <td>44.5 %</td>
+                                <td><span class="tag ok">Óptimo</span></td>
+                            </tr>
+                            <tr>
+                                <td class="mono">11:57:30</td>
+                                <td>67.5 °C</td>
+                                <td>2.28 mm/s</td>
+                                <td>44.8 %</td>
+                                <td><span class="tag ok">Óptimo</span></td>
+                            </tr>
+                            <tr>
+                                <td class="mono">11:57:00</td>
+                                <td>67.2 °C</td>
+                                <td>2.19 mm/s</td>
+                                <td>45.0 %</td>
+                                <td><span class="tag ok">Óptimo</span></td>
+                            </tr>
+                            <tr>
+                                <td class="mono">11:56:30</td>
+                                <td>66.8 °C</td>
+                                <td>2.15 mm/s</td>
+                                <td>45.1 %</td>
+                                <td><span class="tag ok">Óptimo</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
-                <div class="progress-bar">
-                    <div class="progress-fill temp-fill" style="width: 68%;"></div>
-                </div>
-                <p class="sensor-state normal">Rango operativo normal (Máx. 85 °C)</p>
-            </article>
 
-            <!-- Tarjeta de Vibraciones -->
-            <article class="card">
-                <div class="card-header">
-                    <span class="sensor-label">Vibraciones (RMS)</span>
-                    <span class="sensor-pin">I2C / MPU6050</span>
+                <!-- Mini barra de resumen inferior dentro del panel -->
+                <div class="summary-strip">
+                    <div class="summary-item">
+                        <span class="sum-label">Promedio Térmico</span>
+                        <span class="sum-val">67.6 °C</span>
+                    </div>
+                    <div class="summary-divider"></div>
+                    <div class="summary-item">
+                        <span class="sum-label">Pico Vibración</span>
+                        <span class="sum-val">2.42 mm/s</span>
+                    </div>
+                    <div class="summary-divider"></div>
+                    <div class="summary-item">
+                        <span class="sum-label">Estabilidad</span>
+                        <span class="sum-val">99.4 %</span>
+                    </div>
                 </div>
-                <div class="sensor-value">
-                    2.35 <span class="unit">mm/s</span>
-                </div>
-                <div class="progress-bar">
-                    <div class="progress-fill vib-fill" style="width: 47%;"></div>
-                </div>
-                <p class="sensor-state normal">Estabilidad mecánica óptima</p>
-            </article>
+            </section>
 
-            <!-- Tarjeta de Humedad -->
-            <article class="card">
-                <div class="card-header">
-                    <span class="sensor-label">Humedad Relativa</span>
-                    <span class="sensor-pin">GPIO 4 / DHT22</span>
-                </div>
-                <div class="sensor-value">
-                    44.0 <span class="unit">%</span>
-                </div>
-                <div class="progress-bar">
-                    <div class="progress-fill hum-fill" style="width: 44%;"></div>
-                </div>
-                <p class="sensor-state normal">Ambiente seco controlado</p>
-            </article>
-        </section>
+            <!-- Columna Derecha: Tarjetas verticales con medidores circulares CSS -->
+            <aside class="cards-column">
+                
+                <!-- Tarjeta de Temperatura -->
+                <article class="card card-temp">
+                    <div class="card-info">
+                        <div class="card-top">
+                            <span class="sensor-label">Temperatura</span>
+                            <span class="sensor-pin">GPIO 34</span>
+                        </div>
+                        <div class="sensor-value">
+                            68.4 <span class="unit">°C</span>
+                        </div>
+                        <p class="sensor-state">Rango seguro (Límite 85 °C)</p>
+                    </div>
+                    <!-- Medidor Circular CSS puro -->
+                    <div class="gauge" style="--percent: 68; --gauge-color: var(--accent-temp);">
+                        <div class="gauge-inner">
+                            <span>68%</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tarjeta de Vibraciones -->
+                <article class="card card-vib">
+                    <div class="card-info">
+                        <div class="card-top">
+                            <span class="sensor-label">Vibraciones (RMS)</span>
+                            <span class="sensor-pin">MPU6050</span>
+                        </div>
+                        <div class="sensor-value">
+                            2.35 <span class="unit">mm/s</span>
+                        </div>
+                        <p class="sensor-state">Eje balanceado sin resonancia</p>
+                    </div>
+                    <!-- Medidor Circular CSS puro -->
+                    <div class="gauge" style="--percent: 47; --gauge-color: var(--accent-vib);">
+                        <div class="gauge-inner">
+                            <span>47%</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tarjeta de Humedad -->
+                <article class="card card-hum">
+                    <div class="card-info">
+                        <div class="card-top">
+                            <span class="sensor-label">Humedad Relativa</span>
+                            <span class="sensor-pin">DHT22</span>
+                        </div>
+                        <div class="sensor-value">
+                            44.0 <span class="unit">%</span>
+                        </div>
+                        <p class="sensor-state">Sin riesgo de condensación</p>
+                    </div>
+                    <!-- Medidor Circular CSS puro -->
+                    <div class="gauge" style="--percent: 44; --gauge-color: var(--accent-hum);">
+                        <div class="gauge-inner">
+                            <span>44%</span>
+                        </div>
+                    </div>
+                </article>
+
+            </aside>
+
+        </div>
 
         <footer class="footer">
-            <span>ID Nodo: ESP32-MTR-01</span>
-            <span>Última lectura simulada: 11:30:00</span>
+            <span>HARDWARE: <strong>ESP32-S3 WROOM-1</strong> // PROTOCOLO: UART-SIM</span>
+            <span>INTERFAZ DE MONITOREO INDUSTRIAL</span>
         </footer>
     </main>
 
