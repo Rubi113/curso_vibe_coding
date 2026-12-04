@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitor ESP32 - Estado del Motor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <main class="dashboard">
+        <header class="header">
+            <div class="title-group">
+                <h1>ESP32-S3 // Monitor de Motor</h1>
+                <p class="subtitle">Telemetría de sensores industriales</p>
+            </div>
+            <div class="status-badge">
+                <span class="dot"></span> En línea
+            </div>
+        </header>
+
+        <section class="cards-grid">
+            <!-- Tarjeta de Temperatura -->
+            <article class="card">
+                <div class="card-header">
+                    <span class="sensor-label">Temperatura</span>
+                    <span class="sensor-pin">GPIO 34</span>
+                </div>
+                <div class="sensor-value">
+                    68.4 <span class="unit">°C</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill temp-fill" style="width: 68%;"></div>
+                </div>
+                <p class="sensor-state normal">Rango operativo normal (Máx. 85 °C)</p>
+            </article>
+
+            <!-- Tarjeta de Vibraciones -->
+            <article class="card">
+                <div class="card-header">
+                    <span class="sensor-label">Vibraciones (RMS)</span>
+                    <span class="sensor-pin">I2C / MPU6050</span>
+                </div>
+                <div class="sensor-value">
+                    2.35 <span class="unit">mm/s</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill vib-fill" style="width: 47%;"></div>
+                </div>
+                <p class="sensor-state normal">Estabilidad mecánica óptima</p>
+            </article>
+
+            <!-- Tarjeta de Humedad -->
+            <article class="card">
+                <div class="card-header">
+                    <span class="sensor-label">Humedad Relativa</span>
+                    <span class="sensor-pin">GPIO 4 / DHT22</span>
+                </div>
+                <div class="sensor-value">
+                    44.0 <span class="unit">%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill hum-fill" style="width: 44%;"></div>
+                </div>
+                <p class="sensor-state normal">Ambiente seco controlado</p>
+            </article>
+        </section>
+
+        <footer class="footer">
+            <span>ID Nodo: ESP32-MTR-01</span>
+            <span>Última lectura simulada: 11:30:00</span>
+        </footer>
+    </main>
+
+</body>
+</html>
